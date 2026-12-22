@@ -1,0 +1,15 @@
+CREATE TABLE users (
+    id VARCHAR(36) NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    avatar VARCHAR(500) DEFAULT NULL,
+    tenant_id INTEGER DEFAULT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    can_access_all_tenants BOOLEAN NOT NULL DEFAULT FALSE,
+    is_system_admin BOOLEAN NOT NULL DEFAULT FALSE,
+    preferences JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ NULL DEFAULT NULL
+);
