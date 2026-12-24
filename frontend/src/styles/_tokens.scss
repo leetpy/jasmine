@@ -1,0 +1,13 @@
+:root {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-move: cubic-bezier(.77, 0, .175, 1);
+  --font: Inter, 'Alibaba PuHuiTi 3.0', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --surface-2: #f7f7f6;
+  --surface: #fff;
+  --ink: #191a1d;
+  --muted: #63666b;
+  --line: #e6e6e4;
+  --accent-soft: #ebebe9;
+  --hover: #f4f4f3;
+  --pad: clamp(20px, 3vw, 56px);
+}

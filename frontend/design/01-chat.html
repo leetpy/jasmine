@@ -1,0 +1,275 @@
+<!-- title: 新建对话 -->
+<div class="ro-app" lang="zh-CN">
+<button class="ro-toggle ro-btn" aria-expanded="false" aria-controls="ro-nav" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><i data-icon="menu"></i> Jasmine</button>
+<div id="ro-nav">
+<aside class="ro-side">
+<div class="ro-logo"><img src="/assets/jasmine.svg" width="36" height="36" alt=""><span>Jasmine</span></div>
+<nav aria-label="主导航">
+<a class="ro-item" aria-label="新建对话" title="新建对话" href="/screen/01-chat" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6 M10 14l1-4 8-8 3 3-8 8z"/></svg><span>新建对话</span></a>
+<a class="ro-item" aria-label="知识库" title="知识库" href="/screen/02-knowledge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M7 4v16M11 6v14M15 4l5 15"/></svg><span>知识库</span></a>
+<a class="ro-item" aria-label="智能体" title="智能体" href="/screen/03-agents"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3 M7 6h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4 M9 12v2m6-2v2"/></svg><span>智能体</span></a>
+<a class="ro-item" aria-label="工具箱" title="工具箱" href="/screen/04-tools"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M8 11v3m8-3v3"/></svg><span>工具箱</span></a>
+</nav>
+<section class="history" aria-label="历史对话">
+  <label class="search-chat">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" placeholder="搜索对话" aria-label="搜索对话">
+  </label>
+  <div id="threads"></div>
+</section>
+</aside>
+</div>
+<main class="ro-main" aria-label="新建对话">
+  <header>
+    <button class="sidebar-toggle" type="button" aria-controls="ro-nav" aria-expanded="true" aria-label="收起侧边栏">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>
+    </button>
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a class="ro-home" href="/screen/01-chat">首页</a>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      <span aria-current="page">新建对话</span>
+    </nav>
+    <div class="notification" role="img" data-unread="8">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 10a6.5 6.5 0 0 0-13 0c0 4-1 5-2 6.5a1 1 0 0 0 .9 1.5h15.2a1 1 0 0 0 .9-1.5c-1-1.5-2-2.5-2-6.5ZM10 21q2 2 4 0M12 2v1.5"/></svg>
+      <span class="notification-badge" aria-hidden="true"></span>
+    </div>
+    <img class="user-avatar" src="/assets/avatar.svg" width="34" height="34" alt="用户头像">
+  </header>
+<section class="chat">
+  <div class="messages" role="log" aria-label="当前对话"></div>
+  <div class="chat-center">
+    <div class="welcome">
+      <img src="/assets/jasmine.svg" width="48" height="48" alt="">
+      <h1>今天想聊点什么？</h1>
+    </div>
+    <form class="composer">
+      <div class="files"></div>
+      <textarea rows="1" placeholder="向 Jasmine 提问…" aria-label="消息"></textarea>
+      <div class="actions">
+        <input id="attachments" type="file" multiple hidden>
+        <button type="button" class="attach" title="上传附件" aria-label="上传附件">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 11 11 20A6 6 0 0 1 2.5 11.5L12 2a4 4 0 0 1 5.7 5.7L8.2 17.2a2 2 0 0 1-2.8-2.8L15 5"/></svg>
+        </button>
+        <div class="kb">
+          <button type="button" aria-expanded="false" aria-controls="libraries">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16M11 6v14M15 4l5 15"/></svg>
+            <span>知识库</span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="libraries" hidden>
+            <strong>选择知识库</strong>
+            <label><input type="checkbox">产品文档</label>
+            <label><input type="checkbox">研发规范</label>
+            <label><input type="checkbox">市场调研</label>
+          </div>
+        </div>
+        <button class="send" aria-label="发送" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<div id="thread-actions" popover>
+  <button class="delete-thread">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>删除对话
+  </button>
+</div>
+<dialog id="confirm-delete" aria-labelledby="delete-title">
+  <h2 id="delete-title">删除对话？</h2>
+  <p></p>
+  <form method="dialog">
+    <button autofocus value="cancel">取消</button>
+    <button value="delete">删除</button>
+  </form>
+</dialog>
+<script>
+(() => {
+  const bell = document.querySelector('.notification');
+  const unread = Number(bell.dataset.unread);
+  bell.querySelector('.notification-badge').textContent = unread > 99 ? '99+' : unread > 0 ? String(unread) : '';
+  bell.title = unread > 0 ? unread + ' 条未读消息' : '暂无未读消息';
+  bell.setAttribute('aria-label', bell.title);
+  const app = document.querySelector('.ro-app');
+  const toggle = app.querySelector('.sidebar-toggle');
+  function syncSidebar() {
+    const compact = location.hash === '#compact';
+    app.classList.toggle('compact', compact);
+    toggle.setAttribute('aria-expanded', String(!compact));
+    toggle.title = compact ? '展开侧边栏' : '收起侧边栏';
+    toggle.setAttribute('aria-label', toggle.title);
+    for (const link of app.querySelectorAll('a')) link.hash = compact ? 'compact' : '';
+  }
+  toggle.onclick = () => { location.hash = location.hash === '#compact' ? '' : 'compact'; };
+  window.addEventListener('hashchange', syncSidebar);
+  syncSidebar();
+
+  const $ = selector => app.querySelector(selector);
+  const threads = [
+    ['今天','产品需求文档梳理','帮我梳理一下知识库的首版需求。','建议围绕三个核心操作组织首版需求：创建知识库、导入资料、在对话中引用资料。每个操作都需要明确权限和失败时的处理方式。'],
+    ['今天','季度经营数据分析','分析季度经营数据时应该关注什么？','先对比营收、毛利和客户留存率的环比变化，再按产品和渠道拆分，找出影响最大的因素。'],
+    ['今天','知识库检索方案对比','关键词检索和语义检索怎么选？','关键词检索适合精确匹配型号和专有名词。语义检索适合自然语言提问。两类需求并存时，可以合并检索结果再排序。'],
+    ['昨天','用户访谈纪要整理','如何归纳用户访谈？','按场景、问题和期望分类。每条结论保留一句访谈原话，便于后续核实。'],
+    ['昨天','Jasmine 接口设计','如何设计文档上传接口？','上传完成后返回文档编号和解析状态，客户端通过编号查询处理进度。'],
+    ['过去 7 天','行业研究报告摘要','行业研究摘要应包含什么？','建议包含市场规模、增长动力、竞争格局和关键风险，并标注数据来源。'],
+    ['过去 7 天','团队周报模板','帮我拟一份周报模板。','本周成果：列出关键交付物。\n风险与协作：标注负责人和时间。\n下周计划：按优先级排列。']
+  ].map(([group,title,q,a]) => ({group,title,turns:[q,a]}));
+  const sample = threads[0];
+  const log = $('.messages'), input = $('textarea'), files = $('.files');
+  const picker = $('#libraries'), kb = $('.kb button');
+  threads[0].turns = [
+    '我们准备做一个团队知识库，首版应该优先做哪些功能？',
+    '建议先让团队成员能上传资料、提出问题，并核对答案的出处。首版可以围绕三个场景来做：',
+    '如果只用一个场景来验收，你会怎么设计？',
+    '让一位新同事在知识库里查找年假申请流程。上传员工手册后，请他提问：“入职不满一年可以申请年假吗？”',
+  ];
+  const actions = $('#thread-actions'), confirmDelete = $('#confirm-delete');
+  let current, target, trigger;
+  function openActions(button, thread) {
+    target = thread;
+    trigger = button;
+    button.setAttribute('aria-expanded','true');
+    actions.showPopover();
+    const rect = button.getBoundingClientRect();
+    actions.style.left = Math.max(8, rect.right - actions.offsetWidth) + 'px';
+    actions.style.top = (rect.bottom + actions.offsetHeight + 8 < innerHeight
+      ? rect.bottom + 4 : rect.top - actions.offsetHeight - 4) + 'px';
+    $('.delete-thread').focus();
+  }
+  actions.ontoggle = () => {
+    if (!actions.matches(':popover-open')) trigger?.setAttribute('aria-expanded','false');
+  };
+  $('.ro-side').addEventListener('scroll', () => actions.hidePopover());
+  window.addEventListener('resize', () => actions.hidePopover());
+  $('.delete-thread').onclick = () => {
+    actions.hidePopover();
+    confirmDelete.querySelector('p').textContent = '将删除“' + target.title + '”及其中的所有消息。此操作无法撤销。';
+    confirmDelete.returnValue = '';
+    confirmDelete.showModal();
+  };
+  for (const button of confirmDelete.querySelectorAll('button')) {
+    button.type = 'button';
+    button.onclick = () => confirmDelete.close(button.value);
+  }
+  confirmDelete.onclose = () => {
+    if (confirmDelete.returnValue !== 'delete') return trigger.focus();
+    threads.splice(threads.indexOf(target),1);
+    if (current === target) show();
+    else drawList();
+  };
+  function drawList() {
+    const list = $('#threads');
+    list.replaceChildren();
+    let group;
+    for (const thread of threads) {
+      if (!thread.title.includes($('.search-chat input').value.trim())) continue;
+      if (thread.group !== group) {
+        group = thread.group;
+        const heading = document.createElement('h2');
+        heading.textContent = group;
+        list.append(heading);
+      }
+      const row = document.createElement('button');
+      row.textContent = thread.title;
+      if (thread === current) row.setAttribute('aria-current','true');
+      row.onclick = () => show(thread);
+      const item = document.createElement('div');
+      item.className = 'thread';
+      const more = document.createElement('button');
+      more.className = 'more';
+      more.setAttribute('aria-label',thread.title + '的更多操作');
+      more.setAttribute('aria-controls','thread-actions');
+      more.setAttribute('aria-expanded','false');
+      more.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+      more.onclick = () => openActions(more,thread);
+      item.append(row,more);
+      list.append(item);
+    }
+    if (!group) list.textContent = '没有匹配的对话';
+  }
+  function show(thread) {
+    current = thread;
+    if (thread) $('.ro-item').removeAttribute('aria-current');
+    else $('.ro-item').setAttribute('aria-current','page');
+    if (!thread) history.replaceState(null,'',location.pathname + location.hash);
+    $('.chat').classList.toggle('active', !!thread);
+    $('.breadcrumb span').textContent = thread?.title || '新建对话';
+    log.replaceChildren();
+    thread?.turns.forEach((text,i) => {
+      const line = document.createElement('div');
+      line.className = i % 2 ? 'answer' : 'question';
+      line.textContent = text;
+      if (thread === sample && i === 1) {
+        line.insertAdjacentHTML('beforeend', '<ol><li><b>导入资料</b>：支持上传 PDF 和 Word，显示解析进度和失败原因。</li><li><b>基于资料提问</b>：选择知识库后，用自然语言提问，支持连续追问。</li><li><b>核对来源</b>：在回答中标注文档和页码，点击即可定位到原文。</li></ol>');
+        line.append('批量同步和高级统计可以放到后续版本。');
+      }
+      if (thread === sample && i === 3) {
+        line.insertAdjacentHTML('beforeend','<blockquote>验收标准：答案准确说明申请条件，引用对应条款，并能从引用直接打开员工手册的相关页面。</blockquote>');
+        line.append('再移除这份手册，用同一个问题复测。没有资料支持时，系统应明确提示未找到相关规定。');
+      }
+      log.append(line);
+    });
+    log.scrollTop = thread === sample && thread.turns.length === 4 ? 0 : log.scrollHeight;
+    $('.composer').reset();
+    files.replaceChildren();
+    picker.onchange();
+    input.oninput();
+    drawList();
+  }
+  $('.search-chat input').oninput = drawList;
+  $('.ro-item').onclick = event => { event.preventDefault(); show(); input.focus() };
+  drawList();
+  function menu(open) {
+    picker.hidden = !open;
+    kb.setAttribute('aria-expanded',String(open));
+  }
+  kb.onclick = () => menu(picker.hidden);
+  document.addEventListener('click', e => { if (!e.target.closest('.kb')) menu(false) });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !picker.hidden) { menu(false); kb.focus() }
+  });
+  picker.onchange = () => {
+    const names = [...picker.querySelectorAll(':checked')].map(el => el.parentNode.textContent);
+    kb.classList.toggle('selected', !!names.length);
+    kb.querySelector('span').textContent = names.length > 1 ? names.length+' 个知识库' : names[0] || '知识库';
+    kb.title = names.join('、') || '选择知识库';
+  };
+  $('.attach').onclick = () => $('#attachments').click();
+  $('#attachments').onchange = e => {
+    for (const file of e.target.files) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.title = '移除 '+file.name;
+      const name = document.createElement('span');
+      name.textContent = file.name;
+      chip.append(name,'×');
+      chip.onclick = () => { chip.remove(); input.oninput() };
+      files.append(chip);
+    }
+    e.target.value = '';
+    input.oninput();
+  };
+  input.oninput = () => { $('.send').disabled = !input.value.trim() && !files.childElementCount };
+  input.onkeydown = e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      if (!$('.send').disabled) $('.composer').requestSubmit();
+    }
+  };
+  $('.composer').onsubmit = e => {
+    e.preventDefault();
+    const parts = [...files.querySelectorAll('span')].map(el => el.textContent);
+    const title = (input.value.trim() || parts[0]).slice(0,22);
+    if (kb.classList.contains('selected')) parts.unshift('知识库：'+kb.title);
+    if (input.value.trim()) parts.push(input.value.trim());
+    if (!current) {
+      current = {group:'今天',title,turns:[]};
+      threads.unshift(current);
+    }
+    current.turns.push(parts.join('\n'),'这是设计预览，尚未连接模型。');
+    show(current);
+    input.focus();
+  };
+  if (new URLSearchParams(location.search).get('demo') === 'conversation') show(threads[0]);
+})();
+</script>
+</div>

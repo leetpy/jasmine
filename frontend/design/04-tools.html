@@ -1,0 +1,54 @@
+<!-- title: 工具箱 -->
+<div class="ro-app" lang="zh-CN">
+<button class="ro-toggle ro-btn" aria-expanded="false" aria-controls="ro-nav" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><i data-icon="menu"></i> Jasmine</button>
+<div id="ro-nav">
+<aside class="ro-side">
+<div class="ro-logo"><img src="/assets/jasmine.svg" width="36" height="36" alt=""><span>Jasmine</span></div>
+<nav aria-label="主导航">
+<a class="ro-item" aria-label="新建对话" title="新建对话" href="/screen/01-chat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6 M10 14l1-4 8-8 3 3-8 8z"/></svg><span>新建对话</span></a>
+<a class="ro-item" aria-label="知识库" title="知识库" href="/screen/02-knowledge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M7 4v16M11 6v14M15 4l5 15"/></svg><span>知识库</span></a>
+<a class="ro-item" aria-label="智能体" title="智能体" href="/screen/03-agents"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3 M7 6h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4 M9 12v2m6-2v2"/></svg><span>智能体</span></a>
+<a class="ro-item" aria-label="工具箱" title="工具箱" href="/screen/04-tools" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M8 11v3m8-3v3"/></svg><span>工具箱</span></a>
+</nav>
+</aside>
+</div>
+<main class="ro-main" aria-label="工具箱">
+  <header>
+    <button class="sidebar-toggle" type="button" aria-controls="ro-nav" aria-expanded="true" aria-label="收起侧边栏">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>
+    </button>
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a class="ro-home" href="/screen/01-chat">首页</a>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      <span aria-current="page">工具箱</span>
+    </nav>
+    <div class="notification" role="img" data-unread="99">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 10a6.5 6.5 0 0 0-13 0c0 4-1 5-2 6.5a1 1 0 0 0 .9 1.5h15.2a1 1 0 0 0 .9-1.5c-1-1.5-2-2.5-2-6.5ZM10 21q2 2 4 0M12 2v1.5"/></svg>
+      <span class="notification-badge" aria-hidden="true"></span>
+    </div>
+    <img class="user-avatar" src="/assets/avatar.svg" width="34" height="34" alt="用户头像">
+  </header>
+</main>
+<script>
+(() => {
+  const bell = document.querySelector('.notification');
+  const unread = Number(bell.dataset.unread);
+  bell.querySelector('.notification-badge').textContent = unread > 99 ? '99+' : unread > 0 ? String(unread) : '';
+  bell.title = unread > 0 ? unread + ' 条未读消息' : '暂无未读消息';
+  bell.setAttribute('aria-label', bell.title);
+  const app = document.querySelector('.ro-app');
+  const toggle = app.querySelector('.sidebar-toggle');
+  function syncSidebar() {
+    const compact = location.hash === '#compact';
+    app.classList.toggle('compact', compact);
+    toggle.setAttribute('aria-expanded', String(!compact));
+    toggle.title = compact ? '展开侧边栏' : '收起侧边栏';
+    toggle.setAttribute('aria-label', toggle.title);
+    for (const link of app.querySelectorAll('a')) link.hash = compact ? 'compact' : '';
+  }
+  toggle.onclick = () => { location.hash = location.hash === '#compact' ? '' : 'compact'; };
+  window.addEventListener('hashchange', syncSidebar);
+  syncSidebar();
+})();
+</script>
+</div>
