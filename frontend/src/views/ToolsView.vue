@@ -136,8 +136,8 @@ function remove(item: ReturnType<typeof createTool>) {
 </template>
 
 <style scoped lang="scss">
-.tools { max-width: 1024px; margin: 4vh auto; padding: 0 var(--pad); }
-h1 { margin: 0 0 18px; font-size: 26px; }
+.tools { padding: 16px var(--pad) 24px; container-type: inline-size; }
+h1 { margin: 0 0 8px; font-size: 26px; }
 h2 { margin: 0; font-size: 19px; }
 .tabs, .bar, .search, article, button, header, footer, .tile {
   display: flex; align-items: center; gap: 8px;
@@ -150,7 +150,7 @@ button:hover { background: var(--hover); }
   [data-state=active] { color: var(--ink); box-shadow: 0 2px; font-weight: 600; }
 }
 .bar, header { justify-content: space-between; }
-.bar { margin: 24px 0 10px; }
+.bar { margin: 16px 0 4px; }
 .primary { background: var(--ink); color: white; padding: 9px 15px; }
 .primary:hover { background: #38393c; }
 input, select, textarea, .search {
@@ -158,12 +158,12 @@ input, select, textarea, .search {
   background: white; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px;
 }
 .search {
-  max-width: 300px; color: var(--muted);
+  flex: 1; color: var(--muted);
   input { padding: 0; border: none; outline: none; color: var(--ink); }
   &:focus-within { border-color: var(--muted); }
 }
 article {
-  padding: 20px 0; border-bottom: 1px solid var(--line);
+  padding: 15px 0; border-bottom: 1px solid var(--line);
   button { color: var(--muted); }
 }
 .tile { width: 42px; height: 42px; border-radius: 12px; background: var(--surface-2); justify-content: center; }
@@ -173,7 +173,7 @@ strong { font-size: 15px; font-weight: 600; }
 p, small { color: var(--muted); }
 p { margin: 4px 0 0; font-size: 13px; }
 small { display: block; margin-top: 18px; }
-.empty { padding: 64px 0; text-align: center; }
+.empty { padding: 32px 0; text-align: center; }
 [role=switch] {
   background: #ccc; width: 34px; border-radius: 20px; padding: 3px; margin-right: 10px;
   &::before { content: ''; background: white; border-radius: 50%; width: 14px; height: 14px; margin-right: auto; }
@@ -187,7 +187,16 @@ dialog {
 }
 [role=alert] { color: #b62323; }
 footer { justify-content: flex-end; margin-top: 24px; gap: 14px; }
-@media (max-width: 560px) {
+@container (min-width: 800px) {
+  .info {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 16px;
+    align-items: center;
+    p { grid-area: 1 / 2 / 3; margin: 0; }
+  }
+}
+@container (max-width: 560px) {
   article { gap: 2px; }
   .tile { display: none; }
   .info { padding-left: 0; }
