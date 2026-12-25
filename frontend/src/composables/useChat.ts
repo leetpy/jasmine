@@ -14,6 +14,7 @@ interface Turn {
 export interface Conversation {
   id: string
   group: string
+  pinned?: boolean
   title: string
   turns: Turn[]
 }
@@ -28,7 +29,7 @@ export function isImage(file: File) {
   return file.type.startsWith('image/')
 }
 
-const threads = ref(structuredClone(conversations))
+const threads = ref<Conversation[]>(structuredClone(conversations))
 
 export function useChat() {
   const route = useRoute()

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import ToolsView from '../views/ToolsView.vue'
 import ChatView from '../views/ChatView.vue'
 import EmptyView from '../views/EmptyView.vue'
 
@@ -12,5 +13,5 @@ export const pages = [
 
 export default createRouter({
   history: createWebHistory(),
-  routes: pages.map(({ path, name, ...meta }) => ({ path, name, meta, component: name === 'chat' ? ChatView : EmptyView })),
+  routes: pages.map(({ path, name, ...meta }) => ({ path, name, meta, component: name === 'chat' ? ChatView : name === 'tools' ? ToolsView : EmptyView })),
 })

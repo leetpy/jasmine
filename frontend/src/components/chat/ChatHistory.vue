@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Ellipsis, Search, Trash2 } from '@lucide/vue'
+import { Ellipsis, Pin, Search, Trash2 } from '@lucide/vue'
 import {
   DropdownMenuRoot, DropdownMenuTrigger, DropdownMenuPortal,
   DropdownMenuContent, DropdownMenuItem,
@@ -13,13 +13,18 @@ const pending = ref<Conversation>()
 const dialog = ref<HTMLDialogElement>()
 const groups = computed(() => {
   const result = new Map<string, Conversation[]>()
+  const pinned: Conversation[] = []
   for (const thread of threads.value) {
     if (!thread.title.toLowerCase().includes(search.value.trim().toLowerCase())) continue
+    if (thread.pinned) {
+      pinned.push(thread)
+      continue
+    }
     const list = result.get(thread.group) ?? []
     list.push(thread)
     result.set(thread.group, list)
   }
-  return result
+  return pinned.length ? new Map<string, Conversation[]>([['置顶', pinned], ...result]) : result
 })
 
 function confirmRemoval(thread: Conversation) {
@@ -41,6 +46,11 @@ function confirmRemoval(thread: Conversation) {
         <div v-for="thread in items" :key="thread.id" class="thread">
           <button :aria-current="current?.id === thread.id ? 'page' : undefined"
             :title="thread.title" @click="select(thread.id)">{{ thread.title }}</button>
+          <button class="pin" :title="thread.pinned ? '取消置顶' : '置顶'"
+            :aria-label="'置顶对话 ' + thread.title" :aria-pressed="!!thread.pinned"
+            @click="thread.pinned = !thread.pinned">
+            <Pin :size="15" :fill="thread.pinned ? 'currentColor' : 'none'" />
+          </button>
           <DropdownMenuRoot :modal="false">
             <DropdownMenuTrigger class="more" :aria-label="thread.title + '的更多操作'">
               <Ellipsis :size="18" />
@@ -88,13 +98,15 @@ function confirmRemoval(thread: Conversation) {
 @media(min-width:901px) { .compact .history { display:none } }
 .thread { display:flex; align-items:center; border-radius:8px }
 .thread > button:first-child { min-width:0 }
-.thread .more {
+.thread :is(.pin, .more) {
   flex:none; display:grid; place-items:center; width:28px; height:28px;
-  margin-right:5px; border-radius:6px; opacity:0; color:var(--muted);
+  border-radius:6px; opacity:0; color:var(--muted);
 }
-.thread:hover .more,.more:focus-visible,.more[aria-expanded=true] { opacity:1 }
-.more:hover,.more[aria-expanded=true] { background:#0001; color:var(--ink) }
-@media(hover:none) { .thread .more { opacity:1 } }
+.more { margin-right:5px }
+.thread:hover :is(.pin, .more),.thread:focus-within :is(.pin, .more),
+.thread .more[aria-expanded=true],.thread .pin[aria-pressed=true] { opacity:1 }
+.pin:hover,.more:hover,.more[aria-expanded=true] { background:#0001; color:var(--ink) }
+@media(hover:none) { .thread :is(.pin, .more) { opacity:1 } }
 .thread-actions,#confirm-delete {
    background:white; color:var(--ink); border:1px solid var(--line);
   box-shadow:0 6px 25px #191a1d17; font:14px/1.5 var(--font);
